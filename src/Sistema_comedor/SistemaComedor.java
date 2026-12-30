@@ -72,7 +72,8 @@ public class SistemaComedor {
             opcion = sc.nextInt();
             sc.nextLine();
             switch (opcion) {
-                case 1: // Registrar al estudiante.
+                case 1 -> {
+                    // Registrar al estudiante.
                     System.out.println("Ingrese su codigo");
                     codigo = sc.nextLine();
                     System.out.println("Ingrese nombre");
@@ -88,8 +89,9 @@ public class SistemaComedor {
                         odb.commit();
                         System.out.println("Registrado");
                     }
-                    break;
-                case 2: // Buscar al estudiante en el árbol.
+                }
+                case 2 -> {
+                    // Buscar al estudiante en el árbol.
                     System.out.println("Ingrese su codigo");
                     codigo = sc.nextLine();
                     Estudiante e = arbol.buscar(codigo);
@@ -98,11 +100,11 @@ public class SistemaComedor {
                     } else {
                         System.out.println("No encontrado");
                     }
-                    break;
-                case 3: // Listar a los estudiantes según su codigo.
+                }
+                case 3 -> // Listar a los estudiantes según su codigo.
                     arbol.listar(arbol.raiz);
-                    break;
-                case 4: // Ingresa en la cola al estudiante.
+                case 4 -> {
+                    // Ingresa en la cola al estudiante.
                     System.out.println("Ingrese su codigo");
                     codigo = sc.nextLine();
                     System.out.println("Servicio (desayuno, almuerzo o cena)");
@@ -124,8 +126,9 @@ public class SistemaComedor {
                         cola.encolar(turno, codigo, servicio);
                         System.out.println("Turno " + turno + ", posicion " + cola.getTamaño());
                     }
-                    break;
-                case 5: // Atender al primero que esta en la cola.
+                }
+                case 5 -> {
+                    // Atender al primero que esta en la cola.
                     if (cola.estaVacia()) {
                         System.out.println("Cola vacia");
                     } else {
@@ -143,8 +146,9 @@ public class SistemaComedor {
                         }
                         System.out.println("Atendido: turno " + n.turno + ", codigo " + n.codigo);
                     }
-                    break;
-                case 6: // Deshacer la última atención.
+                }
+                case 6 -> {
+                    // Deshacer la última atención.
                     if (historial.estaVacia()) {
                         System.out.println("Nada que deshacer");
                     } else {
@@ -160,17 +164,15 @@ public class SistemaComedor {
                         }
                         System.out.println("Anulado: " + a.getCodigo());
                     }
-                    break;
-                case 7: // Reporte de la reparticion de raciones. 
+                }
+                case 7 -> {
+                    // Reporte de la reparticion de raciones.
                     System.out.println("Desayuno: entregadas " + (210 - desayunos) + ", quedan " + desayunos);
                     System.out.println("Almuerzo: entregadas " + (210 - almuerzos) + ", quedan " + almuerzos);
                     System.out.println("Cena: entregadas " + (210 - cenas) + ", quedan " + cenas);
-                    break;
-                case 0:
-                    System.out.println("Saliendo...");
-                    break;
-                default:
-                    System.out.println("Opcion incorrecta, ingrese una opcion valida");
+                }
+                case 0 -> System.out.println("Saliendo...");
+                default -> System.out.println("Opcion incorrecta, ingrese una opcion valida");
             }
         } while (opcion != 0);
 
